@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Frequently Asked Questions | AKH Bags Collection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid #02303b;
+        }
+        
+        .faq-header h1 {
+            font-size: 3rem;
+            color: #02303b;
+            margin-bottom: 1rem;
+        }
+        
+        .faq-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .faq-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-btn {
+            background: linear-gradient(135deg, #02303b 0%, #2c2c2c 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .category-btn i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e75900;
+        }
+        
+        .faq-section {
+            margin-bottom: 2rem;
+        }
+        
+        .faq-section h2 {
+            color: #02303b;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e75900;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .faq-item {
+            background: #f8f9fa;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-left: 4px solid #e75900;
+            font-weight: 600;
+            color: #02303b;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+        
+        .faq-question i {
+            color: #e75900;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 1.5rem;
+            background: white;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            padding: 1.5rem;
+        }
+        
+        .faq-answer p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faq-answer ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0;
+        }
+        
+        .faq-answer ul li {
+            padding: 0.3rem 0 0.3rem 1.5rem;
+            position: relative;
+        }
+        
+        .faq-answer ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .contact-box {
+            background: linear-gradient(135deg, #02303b 0%, #2c2c2c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .contact-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-box a {
+            color: #e75900;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .search-box {
+            margin-bottom: 2rem;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #e75900;
+            box-shadow: 0 0 0 4px rgba(231, 89, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="marquee-container">
+                <div class="marquee-content">
+                    <span><i class="fas fa-truck"></i> Cash on Delivery Available | No Delivery Charges</span>
+                    <span><i class="fas fa-tag"></i> <a href="index.html#categories" class="marquee-link">Shop by Categories</a></span>
+                    <span><i class="fas fa-truck"></i> Cash on Delivery Available | No Delivery Charges</span>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar navbar-white">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html#home" class="logo logo-dark">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div class="logo-text">
+                            <span class="logo-main">AKH</span>
+                            <span class="logo-sub">Bags Collection</span>
+                        </div>
+                    </a>
+                    
+                    <div class="nav-menu" id="navMenu">
+                        <a href="index.html#home" class="nav-link">Home</a>
+                        <a href="index.html#products" class="nav-link">Shop</a>
+                        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+                        <a href="return-policy.html" class="nav-link">Return Policy</a>
+                        <a href="terms-conditions.html" class="nav-link">Terms</a>
+                        <a href="faq.html" class="nav-link active">FAQ</a>
+                    </div>
+                    
+                    <div class="nav-actions">
+                        <button class="mobile-menu-btn" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="faq-container">
+        <div class="faq-header">
+            <h1><i class="fas fa-question-circle"></i> Frequently Asked Questions</h1>
+            <p>Find answers to common questions about AKH Bags Collection</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="faqSearch" placeholder="🔍 Search for questions..." onkeyup="searchFAQ()">
+        </div>
+
+        <div class="faq-categories">
+            <div class="category-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <div>Orders</div>
+            </div>
+            <div class="category-btn">
+                <i class="fas fa-truck"></i>
+                <div>Shipping</div>
+            </div>
+            <div class="category-btn">
+                <i class="fas fa-undo"></i>
+                <div>Returns</div>
+            </div>
+            <div class="category-btn">
+                <i class="fas fa-credit-card"></i>
+                <div>Payment</div>
+            </div>
+        </div>
+
+        <!-- Orders & Shopping -->
+        <div class="faq-section" id="orders">
+            <h2><i class="fas fa-shopping-cart"></i> Orders & Shopping</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    How do I place an order?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Placing an order is simple:</p>
+                    <ul>
+                        <li>Browse our products on the website</li>
+                        <li>Click on a product to view details and select color</li>
+                        <li>Click "Add to Cart" button</li>
+                        <li>Review your cart and click "Proceed to Checkout"</li>
+                        <li>Fill in your delivery details</li>
+                        <li>Click "Place Order" to confirm</li>
+                    </ul>
+                    <p>You'll receive a confirmation call from our team within 24 hours.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Can I modify or cancel my order?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You can modify or cancel your order before it's shipped. Contact us immediately at <strong>+92 349 1887803</strong> via call or WhatsApp with your order number. Once the order is shipped, it cannot be cancelled, but you can return it after delivery following our return policy.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do you offer discounts or coupon codes?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We offer several ways to save:</p>
+                    <ul>
+                        <li><strong>Automatic Discounts:</strong> Buy 2 items = 5% OFF, Buy 3+ items = 10% OFF</li>
+                        <li><strong>Coupon Codes:</strong> WELCOME10, SAVE20, FLAT500, FIRSTORDER</li>
+                        <li>Follow us on Facebook and Instagram for exclusive deals</li>
+                        <li>Subscribe to our WhatsApp updates for special offers</li>
+                    </ul>
+                    <p>Note: Coupon codes cannot be combined with the 10% multi-item discount.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Can I order via WhatsApp or phone?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! You can place orders directly through:</p>
+                    <ul>
+                        <li><strong>WhatsApp:</strong> +92 349 1887803 (Send product name and color)</li>
+                        <li><strong>Phone Call:</strong> +92 349 1887803 (9 AM - 8 PM, Mon-Sat)</li>
+                        <li><strong>Email:</strong> Khanjii4421@gmail.com</li>
+                    </ul>
+                    <p>Our team will guide you through the ordering process.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What information do I need to provide?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>To complete your order, please provide:</p>
+                    <ul>
+                        <li>Full Name</li>
+                        <li>Phone Number (for delivery updates)</li>
+                        <li>Complete Delivery Address (House/Flat #, Street, Area)</li>
+                        <li>City</li>
+                        <li>Any special delivery instructions (optional)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipping & Delivery -->
+        <div class="faq-section" id="shipping">
+            <h2><i class="fas fa-truck"></i> Shipping & Delivery</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do you offer free delivery?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We offer <strong>FREE DELIVERY</strong> across Pakistan on all orders. There are no hidden charges or minimum order requirements.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    How long does delivery take?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Delivery times vary by location:</p>
+                    <ul>
+                        <li><strong>Major Cities (Lahore, Karachi, Islamabad):</strong> 2-3 business days</li>
+                        <li><strong>Other Cities:</strong> 3-5 business days</li>
+                        <li><strong>Remote Areas:</strong> 5-7 business days</li>
+                    </ul>
+                    <p>You'll receive tracking information once your order is shipped.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do you deliver to my city?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We deliver to all major cities and most areas across Pakistan. If you're unsure about delivery to your location, please contact us at <strong>+92 349 1887803</strong> and we'll confirm availability.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Can I track my order?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! Once your order is shipped, we'll send you tracking information via SMS or WhatsApp. You can track your package using the tracking number provided.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What if I'm not available during delivery?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our delivery partner will call you before delivery. If you're not available:</p>
+                    <ul>
+                        <li>They'll attempt delivery again the next day</li>
+                        <li>You can reschedule delivery by calling the courier</li>
+                        <li>Someone else can receive the order on your behalf</li>
+                    </ul>
+                    <p>After 2-3 failed delivery attempts, the order may be returned to us.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="faq-section" id="payment">
+            <h2><i class="fas fa-credit-card"></i> Payment Methods</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What payment methods do you accept?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We currently accept <strong>Cash on Delivery (COD)</strong> only. Pay in cash when you receive your order. This ensures a safe and secure shopping experience.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Is Cash on Delivery safe?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! COD is the safest payment method. You can:</p>
+                    <ul>
+                        <li>Inspect the product before paying</li>
+                        <li>Pay only after receiving your order</li>
+                        <li>No need to share bank/card details online</li>
+                        <li>Authorized delivery personnel collect payment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do I need exact change for COD?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>While having exact change helps, our delivery partners usually carry change. However, we recommend preparing the approximate amount to avoid delays during delivery.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Returns & Exchanges -->
+        <div class="faq-section" id="returns">
+            <h2><i class="fas fa-undo"></i> Returns & Exchanges</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What is your return policy?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a <strong>7-day return and exchange policy</strong>. You can return or exchange products if:</p>
+                    <ul>
+                        <li>Product has manufacturing defects</li>
+                        <li>Wrong item delivered</li>
+                        <li>Product is damaged or in poor condition</li>
+                        <li>Product is significantly different from description</li>
+                    </ul>
+                    <p>The product must be unused and in original packaging with tags attached. For full details, visit our <a href="return-policy.html" style="color: #e75900; font-weight: 600;">Return Policy</a> page.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    How do I return a product?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Follow these simple steps:</p>
+                    <ul>
+                        <li><strong>Step 1:</strong> Contact us at +92 349 1887803 within 7 days</li>
+                        <li><strong>Step 2:</strong> Provide order number and reason for return</li>
+                        <li><strong>Step 3:</strong> Get approval from our team</li>
+                        <li><strong>Step 4:</strong> Pack the product in original packaging</li>
+                        <li><strong>Step 5:</strong> We'll arrange pickup or provide return address</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do you offer exchanges?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! If you want a different color or size, we offer hassle-free exchanges within 7 days. The product must be unused and in original condition. Contact us to initiate an exchange.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    How long does refund take?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Refund timeline:</p>
+                    <ul>
+                        <li>Product inspection: 1-2 business days</li>
+                        <li>Refund processing: 3-5 business days</li>
+                        <li>Bank transfer: Additional 2-3 days</li>
+                    </ul>
+                    <p>You'll receive email confirmation once refund is processed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="faq-section" id="products">
+            <h2><i class="fas fa-shopping-bag"></i> Products & Quality</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Are your products genuine?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! All our products are 100% genuine and made with premium quality materials. We source our bags from trusted manufacturers and ensure strict quality control before shipping.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do colors look the same as in pictures?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>We strive to display accurate colors in our product photos. However, slight color variations may occur due to:</p>
+                    <ul>
+                        <li>Different screen settings and brightness</li>
+                        <li>Lighting conditions during photography</li>
+                        <li>Natural variations in materials</li>
+                    </ul>
+                    <p>Minor color differences are not considered defects and are not eligible for return.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    What materials are your bags made of?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our bags are made from various high-quality materials including:</p>
+                    <ul>
+                        <li>Genuine Leather</li>
+                        <li>Premium Synthetic Leather</li>
+                        <li>Canvas with Leather accents</li>
+                        <li>Durable Nylon and Fabric blends</li>
+                    </ul>
+                    <p>Material details are mentioned on each product page.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do you have product warranty?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>All our products come with a quality guarantee. If you receive a defective product, we'll replace it or provide a full refund. Manufacturing defects are covered, but damage due to misuse or normal wear and tear is not covered.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account & Security -->
+        <div class="faq-section" id="account">
+            <h2><i class="fas fa-user-shield"></i> Account & Privacy</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Is my personal information safe?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! We take your privacy seriously. Your personal information is:</p>
+                    <ul>
+                        <li>Encrypted and stored securely</li>
+                        <li>Never shared with third parties without consent</li>
+                        <li>Used only for order processing and delivery</li>
+                        <li>Protected by our comprehensive Privacy Policy</li>
+                    </ul>
+                    <p>Read our <a href="privacy-policy.html" style="color: #e75900; font-weight: 600;">Privacy Policy</a> for complete details.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Do I need to create an account to order?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>No! You can place orders as a guest without creating an account. Simply fill in your delivery details at checkout. However, creating an account helps you track orders and saves your information for faster checkout next time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            <h3><i class="fas fa-comments"></i> Still Have Questions?</h3>
+            <p>Can't find the answer you're looking for? Our team is here to help!</p>
+            <p><i class="fas fa-phone"></i> <a href="https://wa.me/923491887803">+92 349 1887803</a> (WhatsApp Available)</p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:Khanjii4421@gmail.com">Khanjii4421@gmail.com</a></p>
+            <p><i class="fas fa-clock"></i> Monday - Saturday: 9:00 AM - 8:00 PM</p>
+            <p style="margin-top: 1.5rem;">We're always happy to assist you!</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div class="logo-text">
+                            <span class="logo-main">AKH</span>
+                            <span class="logo-sub">Bags Collection</span>
+                        </div>
+                    </div>
+                    <p>Your premier destination for elegant and fashionable women's bags.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/akhbags" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/akhbags" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/923491887803" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#products">Shop</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Policies</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="return-policy.html">Return & Exchange</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Jhang Sadar Ayoub Chowk</p>
+                        <p><i class="fas fa-envelope"></i> Khanjii4421@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +92 349 1887803</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>©2025 AKH Bags Collection | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923491887803" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <style>
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse-whatsapp 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+        }
+    </style>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Toggle FAQ items
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't already active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Search FAQ
+        function searchFAQ() {
+            const input = document.getElementById('faqSearch');
+            const filter = input.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(filter) || answer.includes(filter)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
